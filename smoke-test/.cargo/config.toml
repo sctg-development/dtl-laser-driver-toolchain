@@ -1,0 +1,13 @@
+# Firmware build configuration, identical in spirit to the one the real
+# firmware will use.
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+# flip-link relinks the program with the stack placed *below* the static
+# data, so that a stack overflow hits the RAM boundary (HardFault) instead
+# of silently corrupting .data/.bss.
+linker = "flip-link"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+# `cargo run` flashes through an SWD probe (not used by the smoke test).
+runner = "probe-rs run --chip RP2040"

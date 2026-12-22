@@ -1,0 +1,5 @@
+# Local build outputs of scripts/build-toolchain.sh and scripts/package.sh.
+/dist/
+/work/
+/bundle/
+/smoke-test/target/
